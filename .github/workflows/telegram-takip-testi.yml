@@ -1,0 +1,41 @@
+name: Telegram takip baslangic testi
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/telegram-takip-testi.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bildirim:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Telegram test bildirimi gonder
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import os
+          import urllib.parse
+          import urllib.request
+          import json
+          token = os.environ["TELEGRAM_BOT_TOKEN"]
+          chat_id = os.environ["TELEGRAM_CHAT_ID"]
+          message = (
+              "✅ TEST BİLDİRİMİ\n"
+              "Zara Kareli Regular Fit Blazer için 50 beden stok takibi aktiftir.\n"
+              "Bu mesaj stok bulunduğu anlamına gelmez."
+          )
+          payload = urllib.parse.urlencode({"chat_id": chat_id, "text": message}).encode()
+          req = urllib.request.Request(
+              "https://api.telegram.org/bot" + token + "/sendMessage",
+              data=payload,
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              result = json.load(resp)
+          if not result.get("ok"):
+              raise RuntimeError("Telegram mesaji onaylanmadi")
+          print("Telegram test bildirimi basariyla gonderildi.")
+          PY
