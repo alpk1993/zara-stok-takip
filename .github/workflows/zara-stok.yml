@@ -1,4 +1,4 @@
-name: Zara 50 ve 52 stok kontrolu
+name: Zara 50 beden stok kontrolu
 on:
   schedule:
     - cron: '7,17,27,37,47,57 * * * *'
