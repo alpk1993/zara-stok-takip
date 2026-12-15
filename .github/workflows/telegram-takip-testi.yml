@@ -1,9 +1,5 @@
 name: Telegram takip baslangic testi
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/telegram-takip-testi.yml'
   workflow_dispatch:
 permissions:
   contents: read
