@@ -1,4 +1,4 @@
-"""Zara TR stok takibi: 50/52 beden, Telegram. Python 3.10+ / Playwright."""
+"""Zara TR stok takibi: 50 beden, Telegram. Python 3.10+ / Playwright."""
 import json
 import os
 import re
@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 PRODUCT_URL = 'https://www.zara.com/tr/tr/kareli-regular-fit-blazer-p00706408.html?v1=545475041'
 PRODUCT_NAME = 'Zara Kareli Regular Fit Takım Blazer (koyu lacivert)'
-SIZES = ('50', '52')
+SIZES = ('50',)
 INTERVAL_SECONDS = 600
 STATE_FILE = Path(__file__).with_name('durum.json')
 DEBUG_FILE = Path(__file__).with_name('stok_teshis.json')
@@ -97,7 +97,7 @@ def check_stock(browser):
         })''')
         report['sizes_seen'] = options
         for option in options:
-            match = re.search(r'\bEU\s*(50|52)\s*\(', option['text'], re.I)
+            match = re.search(r'\bEU\s*(50)\s*\(', option['text'], re.I)
             if not match:
                 continue
             size = match.group(1)
